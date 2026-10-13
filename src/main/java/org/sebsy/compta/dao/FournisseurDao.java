@@ -39,4 +39,6 @@ public interface FournisseurDao {
 
     // TODO: suppression. Attention : fk_article_fournisseur est ON DELETE RESTRICT.
     boolean supprimer(long id);
+
+    Optional<Integer> bonDelai(long idBon);
 }
