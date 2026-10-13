@@ -24,6 +24,8 @@ public interface FournisseurDao {
     // TODO: recherche par nom (colonne UNIQUE).
     Optional<Fournisseur> parNom(String nom);
 
+    Optional<Fournisseur> parNomVariante(String nom);
+
     // TODO: tous les fournisseurs d'une ville, triés par nom.
     List<Fournisseur> parVille(String ville);
 
