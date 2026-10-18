@@ -7,13 +7,7 @@ import jakarta.persistence.Embeddable;
 public record Adresse(
         String rue,
         String codePostal,
-        @Column(nullable = false)
         String ville) {
 
-        public Adresse{
-            if (ville == null)  {
-                ville = "Nantes";
-            }
-        }
-}
+    }
 
