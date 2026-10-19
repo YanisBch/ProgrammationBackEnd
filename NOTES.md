@@ -37,3 +37,15 @@ La réponse de mariaDB est "1142-42000: ALTER command denied to user 'app'@'172.
 Je n'avais pas les droits pour effectuer cette commande. Avec un compte qui à les droits cela aurait modifié la colonne
 rue de la table fournisseur.
 
+## 4 — Les portées
+
+Une seule transaction mais deux appel:
+- Nombre de requêtes = 1
+- La comparaison renvoie True
+Pour les deux transactions successives:
+- Nombre de requêtes = 2
+- La comparaison renvoie False pour le ==
+- La comparaison renvoie True pour le .equals
+
+Le contexte de persistance vit le temps de la transaction et cela sert à stocker temporairement en mémoire des résultats de requête
+
