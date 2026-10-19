@@ -7,3 +7,33 @@ Quel type déclare createEntityManagerFactory() ? Quelle dépendance apporte le 
 - Le type déclaré est un SessionFactory
 - La dépendance inclu est jakarta.persistence-api:jar:3.2.0:compile
 
+
+## 2 — La première entité
+Schema validation: missing column [codePostal] in table [fournisseur]
+
+C'est l'entité Fournisseur qui définit le nommage des colonnes dans sa propre table SQL et en faisant le mapping
+des des attributs de sa colonne qui correspondent à la table Adresse.
+
+Log de la requête SQL:
+DEBUG org.hibernate.SQL - select f1_0.id,f1_0.rue,f1_0.code_postal,f1_0.ville,f1_0.nom from fournisseur f1_0 where f1_0.id=?
+
+## 3 — Ce que validate refuse, et ce qu'il laisse passer
+
+Je pense qu'il y aura une erreur car je ne vois pas pourquoi il faut donner un nom à l'entité donc validate lèvera une 
+erreur selon moi (19/10/2026 7:43)
+
+Résultat: Il n'y eu aucune exeception lever. Cela est peut être car je n'ai pas fait de requete sur la table article
+
+Schema validation: wrong column type encountered in column [id] in table [article]; 
+found [bigint (Types#BIGINT)], but expecting [varchar(255) (Types#VARCHAR)] -> [Help 1]
+
+Validate compare donc les attributs de notre class java avec les attributs de la table en base de données
+
+Schema validation: missing table [fournisseurs] -> [Help 1]     
+
+L'application démarre. La première commande est "alter table if exists fournisseur modify column rue varchar(255)".
+La réponse de mariaDB est "1142-42000: ALTER command denied to user 'app'@'172.18.0.1' for table `compta`.`fournisseur`"
+
+Je n'avais pas les droits pour effectuer cette commande. Avec un compte qui à les droits cela aurait modifié la colonne
+rue de la table fournisseur.
+
