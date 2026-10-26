@@ -2,10 +2,13 @@ package org.sebsy.compta.app;
 
 import jakarta.persistence.EntityManagerFactory;
 import org.sebsy.compta.domain.Article;
+import org.sebsy.compta.domain.Bon;
 import org.sebsy.compta.infra.Jpa;
 import tools.jackson.databind.BeanProperty;
 
 import java.math.BigDecimal;
+import java.util.List;
+import java.util.Optional;
 
 public class EssaiMapping {
 
@@ -13,13 +16,14 @@ public class EssaiMapping {
 
         EntityManagerFactory emf = Jpa.factory();
 
-        Article articleNouveau = new Article("abdbdb", new BigDecimal("120.0"), "true", true, new BigDecimal(0));
-
-        Article article = emf.callInTransaction(em -> {Article a1 = em.find(Article.class, 1L);
-            System.out.println("Prix TTC de l'article 1: " + a1.getPrixTtc());
-            em.persist(articleNouveau);
-            return a1;
+        List<Bon> listBon = emf.callInTransaction(em -> {
+            return em.createQuery(
+                            "from Bon b order by b.numero", Bon.class)
+                    .getResultList();
         });
+        for (int i = 0; i < listBon.size(); i++){
+            System.out.println(listBon.get(i).toString());
+        }
 
     }
 }
