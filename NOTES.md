@@ -70,3 +70,9 @@ Après le déplacement
 Statut.LIVRE.ordinal() = 3
 Non le status n'a pas changé et alors les bon afficheraient annule.
 
+## 3 — L'objet-valeur
+
+Une Adresse est un objet-valeur car elle est définie uniquement 
+par l'ensemble de ses attributs (rue, code postal, ville) 
+plutôt que par une identité propre, ce qui signifie que deux adresses aux 
+propriétés identiques sont parfaitement interchangeables. 
