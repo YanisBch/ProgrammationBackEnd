@@ -17,14 +17,25 @@ public class Article {
     @Column(nullable = false, length = 13, unique = true, updatable = false)
     String ref;
 
-    @Column(nullable = false, precision = 7, scale = 2)
+    @Column(nullable = false)
     BigDecimal prix;
 
-    boolean designation;
+    String designation;
     boolean actif;
 
-    @Column(insertable = false, updatable = false)
-    BigDecimal prixTtc = new BigDecimal("1.20").multiply(prix).setScale(2, RoundingMode.HALF_UP);
+    @Transient
+    BigDecimal prixTtc;
+
+    public Article(String ref, BigDecimal prix, String designation, boolean actif, BigDecimal prixTtc) {
+        this.ref = ref;
+        this.prix = prix;
+        this.designation = designation;
+        this.actif = actif;
+        this.prixTtc = prixTtc;
+    }
+
+    public Article() {
+    }
 
     @Override
     public boolean equals(Object o) {
@@ -46,18 +57,18 @@ public class Article {
     }
 
     public BigDecimal getPrix() {
-        return prix;
+        return this.prix;
     }
 
     public void setPrix(BigDecimal prix) {
         this.prix = prix;
     }
 
-    public boolean isDesignation() {
+    public String isDesignation() {
         return designation;
     }
 
-    public void setDesignation(boolean designation) {
+    public void setDesignation(String designation) {
         this.designation = designation;
     }
 
@@ -67,5 +78,10 @@ public class Article {
 
     public void setActif(boolean actif) {
         this.actif = actif;
+    }
+
+    public BigDecimal getPrixTtc() {
+        this.prixTtc = new BigDecimal("1.20").multiply(this.prix);
+        return prixTtc;
     }
 }
