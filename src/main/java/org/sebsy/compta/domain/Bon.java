@@ -21,7 +21,7 @@ public class Bon {
     Integer delai;
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 10)
-    Statuts.Statut statut;
+    Statut statut;
 
     public Long getId() {
         return id;
@@ -55,11 +55,11 @@ public class Bon {
         this.delai = delai;
     }
 
-    public Statuts.Statut getStatut() {
+    public Statut getStatut() {
         return statut;
     }
 
-    public void setStatut(Statuts.Statut statut) {
+    public void setStatut(Statut statut) {
         this.statut = statut;
     }
 

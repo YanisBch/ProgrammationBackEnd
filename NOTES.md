@@ -49,3 +49,24 @@ Pour les deux transactions successives:
 
 Le contexte de persistance vit le temps de la transaction et cela sert à stocker temporairement en mémoire des résultats de requête
 
+# TP 06 — Mapping fin d'article et de bon
+
+## 1 — Article
+
+- Il porte cette annotation: @Column(insertable = false, updatable = false)
+- Ce qui permet que le prixTtc ne soit pas mis dans la BDD et de plus pas mis à jour
+- Schema validation: wrong column type encountered in column [prix] in table [article]; found [decimal (Types#DECIMAL)], but expecting [float(53) (Types#FLOAT)]
+- could not execute statement [(conn=1821) Field 'id_fou' doesn't have a default value] [insert into article (actif,designation,prix,ref) values (?,?,?,?)]
+  - L'article n'a pas pu être inséré car il n'y a pas de fournisseur associé à l'article.
+
+## 2 — Bon et son statut
+
+7 - Cannot invoke "java.lang.Integer.intValue()" because "<parameter2>[...]" is null. Ce message d'erreur est provoqué 
+par le bon de commande avec comme valeur delai = null. En effet le type int ne supporte pas le null.
+
+8 - Schema validation: wrong column type encountered in column [statut] in table [bon]; found [varchar (Types#VARCHAR)], but expecting [tinyint (Types#TINYINT)]
+Statut.LIVRE.ordinal() = 2 
+Après le déplacement
+Statut.LIVRE.ordinal() = 3
+Non le status n'a pas changé et alors les bon afficheraient annule.
+

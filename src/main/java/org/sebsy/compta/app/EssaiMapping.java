@@ -3,6 +3,7 @@ package org.sebsy.compta.app;
 import jakarta.persistence.EntityManagerFactory;
 import org.sebsy.compta.domain.Article;
 import org.sebsy.compta.domain.Bon;
+import org.sebsy.compta.domain.Statut;
 import org.sebsy.compta.infra.Jpa;
 import tools.jackson.databind.BeanProperty;
 
@@ -24,6 +25,8 @@ public class EssaiMapping {
         for (int i = 0; i < listBon.size(); i++){
             System.out.println(listBon.get(i).toString());
         }
+
+        System.out.println(Statut.LIVRE.ordinal());
 
     }
 }
