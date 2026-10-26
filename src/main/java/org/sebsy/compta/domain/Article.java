@@ -40,12 +40,12 @@ public class Article {
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Article article)) return false;
-        return designation == article.designation && actif == article.actif && Objects.equals(id, article.id) && Objects.equals(ref, article.ref) && Objects.equals(prix, article.prix);
+        return isActif() == article.isActif() && Objects.equals(id, article.id) && Objects.equals(getRef(), article.getRef()) && Objects.equals(getPrix(), article.getPrix()) && Objects.equals(designation, article.designation) && Objects.equals(getPrixTtc(), article.getPrixTtc());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, ref, prix, designation, actif);
+        return Objects.hash(id, getRef(), getPrix(), designation, isActif(), getPrixTtc());
     }
 
     public String getRef() {

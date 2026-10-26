@@ -3,6 +3,7 @@ package org.sebsy.compta.domain;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
+import java.util.Objects;
 
 import static jakarta.persistence.GenerationType.IDENTITY;
 
@@ -15,6 +16,18 @@ public class Bon {
 
     @Column(unique = true, updatable = false)
     int numero;
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Bon bon)) return false;
+        return getNumero() == bon.getNumero() && Objects.equals(getId(), bon.getId()) && Objects.equals(getDateCommande(), bon.getDateCommande()) && Objects.equals(getDelai(), bon.getDelai()) && getStatut() == bon.getStatut();
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getId(), getNumero(), getDateCommande(), getDelai(), getStatut());
+    }
+
     @Column(name = "date_cmde", updatable = false)
     LocalDateTime dateCommande;
 
