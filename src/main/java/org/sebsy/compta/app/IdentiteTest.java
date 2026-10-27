@@ -69,17 +69,17 @@ public class IdentiteTest {
             // Test A
             EntityManagerFactory emf = factory();
 
-            FournisseurParId f = new FournisseurParId();
-            f.setNom("COIDN");
-            f.setAdresse(new Adresse("dedede", "49000", "fffefe"));
-
             HashSet<FournisseurParId> hashset = new HashSet<>();
-            hashset.add(f);
 
-            emf.runInTransaction(
-                    em -> em.persist(f));
+            Article article1 = emf.callInTransaction(
+                    em -> em.find(Article.class,1L));
 
-            System.out.println("hashset.size() = " + hashset.size() + ", hashset.contains(f)= " + hashset.contains(f));
+            Article articleRef = emf.callInTransaction(
+                    em -> em.getReference(Article.class, 1L));
+
+            System.out.println(articleRef.getClass());
+
+            System.out.println(article1.equals(articleRef));
 
 
 
