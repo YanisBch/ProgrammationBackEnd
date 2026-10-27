@@ -53,12 +53,12 @@ public class IdentiteTest {
         @Override
         public boolean equals(Object o) {
             if (!(o instanceof FournisseurParId that)) return false;
-            return Objects.equals(id, that.id);
+            return Objects.equals(nom, that.nom);
         }
 
         @Override
         public int hashCode() {
-            return Objects.hashCode(id);
+            return Objects.hashCode(nom);
         }
 
         public void setAdresse(Adresse adresse) {
@@ -70,7 +70,7 @@ public class IdentiteTest {
             EntityManagerFactory emf = factory();
 
             FournisseurParId f = new FournisseurParId();
-            f.setNom("Test");
+            f.setNom("COIDN");
             f.setAdresse(new Adresse("dedede", "49000", "fffefe"));
 
             HashSet<FournisseurParId> hashset = new HashSet<>();
