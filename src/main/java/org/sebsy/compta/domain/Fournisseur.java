@@ -3,6 +3,7 @@ package org.sebsy.compta.domain;
 import jakarta.persistence.*;
 import org.hibernate.metamodel.model.domain.IdentifiableDomainType;
 
+import java.util.List;
 import java.util.Objects;
 
 import static jakarta.persistence.GenerationType.IDENTITY;
@@ -17,11 +18,16 @@ public class Fournisseur {
     String nom;
     @Embedded
     @AttributeOverrides({
-            @AttributeOverride(name = "rue", column = @Column(name = "rue")),
-            @AttributeOverride(name = "codePostal", column = @Column(name = "code_postal")),
-            @AttributeOverride(name = "ville", column = @Column(name = "ville"))
+            @AttributeOverride(name = "codePostal", column = @Column(name = "code_postal"))
     })
     Adresse adresse;
+
+    @OneToMany(mappedBy = "fournisseur", fetch = FetchType.LAZY)
+    List<Article> articles;
+
+    public List<Article> getArticles() {
+        return List.copyOf(articles);
+    }
 
     @Override
     public boolean equals(Object o) {
