@@ -26,6 +26,18 @@ public class Article {
     @Transient
     BigDecimal prixTtc;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_fou", nullable = false)
+    private Fournisseur fournisseur;
+
+    public Fournisseur getFournisseur() {
+        return fournisseur;
+    }
+
+    public void setFournisseur(Fournisseur fournisseur) {
+        this.fournisseur = fournisseur;
+    }
+
     public Article(String ref, BigDecimal prix, String designation, boolean actif, BigDecimal prixTtc) {
         this.ref = ref;
         this.prix = prix;
@@ -40,12 +52,12 @@ public class Article {
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Article article)) return false;
-        return isActif() == article.isActif() && Objects.equals(id, article.id) && Objects.equals(getRef(), article.getRef()) && Objects.equals(getPrix(), article.getPrix()) && Objects.equals(designation, article.designation) && Objects.equals(getPrixTtc(), article.getPrixTtc());
+        return Objects.equals(getRef(), article.getRef());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, getRef(), getPrix(), designation, isActif(), getPrixTtc());
+        return Objects.hashCode(getRef());
     }
 
     public String getRef() {
