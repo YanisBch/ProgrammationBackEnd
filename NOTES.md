@@ -76,3 +76,14 @@ Une Adresse est un objet-valeur car elle est définie uniquement
 par l'ensemble de ses attributs (rue, code postal, ville) 
 plutôt que par une identité propre, ce qui signifie que deux adresses aux 
 propriétés identiques sont parfaitement interchangeables. 
+
+## 4 — Identité
+
+12 - Le test renvoie false au lieu de true car la reference n'a pas été initialisé par les 
+données du fournisseur
+
+
+# TP 08 — Relations `fournisseur` ↔ `article`
+
+2) Schema validation: missing column [fournisseur_id] in table [article]
+Elle cite la colonne fournisseur_id
