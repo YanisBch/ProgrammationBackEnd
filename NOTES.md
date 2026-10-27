@@ -97,3 +97,8 @@ Pour Query: Avec Lazy c'est une requête sans le lazy c'est 4 requêtes
 
 Il y a un écart car pour find le Hibernate va faire un JOINT sur les tables lui 
 permettant ainsi de recupérer le fournisseur en une requete.
+
+6) Collection 'org.sebsy.compta.domain.Fournisseur.articles' is 'mappedBy' a property named 'id_fou' which does not 
+exist in the target entity 'org.sebsy.compta.domain.Article'
+
+7) Cela n'a pas de sens car un article doit forcément avoir un fournisseur

@@ -22,11 +22,16 @@ public class Fournisseur {
     })
     Adresse adresse;
 
+
     @OneToMany(mappedBy = "fournisseur", fetch = FetchType.LAZY)
     List<Article> articles;
 
     public List<Article> getArticles() {
         return List.copyOf(articles);
+    }
+
+    public void ajouterArticle(Article e) {
+        articles.add(e);
     }
 
     @Override
