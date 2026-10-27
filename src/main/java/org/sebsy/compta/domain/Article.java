@@ -26,7 +26,7 @@ public class Article {
     @Transient
     BigDecimal prixTtc;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY,  optional = false)
     @JoinColumn(name = "id_fou", nullable = false)
     private Fournisseur fournisseur;
 

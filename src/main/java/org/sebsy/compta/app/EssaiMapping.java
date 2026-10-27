@@ -17,16 +17,15 @@ public class EssaiMapping {
 
         EntityManagerFactory emf = Jpa.factory();
 
-        List<Bon> listBon = emf.callInTransaction(em -> {
-            return em.createQuery(
-                            "from Bon b order by b.numero", Bon.class)
-                    .getResultList();
+        Jpa.getStatistics().setStatisticsEnabled(true);
+        Jpa.getStatistics().clear();
+
+        Article listArticle = emf.callInTransaction(em -> {
+            return em.find(Article.class, 1L);
         });
-        for (int i = 0; i < listBon.size(); i++){
-            System.out.println(listBon.get(i).toString());
-        }
 
-        System.out.println(Statut.LIVRE.ordinal());
-
+        long count = Jpa.getStatistics().getPrepareStatementCount();
+        Jpa.getStatistics().clear();
+        System.out.println("Nombre pour Query: " + count);
     }
 }

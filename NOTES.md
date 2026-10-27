@@ -87,3 +87,13 @@ données du fournisseur
 
 2) Schema validation: missing column [fournisseur_id] in table [article]
 Elle cite la colonne fournisseur_id
+
+3) Prédiction Daté:
+   em.find(Article.class, 1L) Lazy = 1 requête sans Lazy = 2 
+   em.createQuery("select a from Article a", Article.class).getResultList(): Lazy = n (n = nombre article) et sans Lazy n*2
+
+Pour em.find: Avec et sans le Lazy c'est égale à 1
+Pour Query: Avec Lazy c'est une requête sans le lazy c'est 4 requêtes 
+
+Il y a un écart car pour find le Hibernate va faire un JOINT sur les tables lui 
+permettant ainsi de recupérer le fournisseur en une requete.
