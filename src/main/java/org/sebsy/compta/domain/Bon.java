@@ -17,6 +17,18 @@ public class Bon {
     @Column(unique = true, updatable = false)
     int numero;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_fou", nullable = false)
+    private Fournisseur fournisseur;
+
+    public Bon(int numero, Fournisseur fournisseur, LocalDateTime dateCommande) {
+        this.numero = numero;
+        this.fournisseur = fournisseur;
+        this.dateCommande = dateCommande;
+    }
+
+    public Bon(){}
+
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Bon bon)) return false;
