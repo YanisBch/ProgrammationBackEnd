@@ -28,12 +28,12 @@
     <maven.compiler.release>25</maven.compiler.release>
 
     <hibernate.version>7.4.5.Final</hibernate.version>
-    <mariadb.version>3.5.9</mariadb.version>
+    <mariadb.version>3.5.11</mariadb.version>
     <hikari.version>7.1.0</hikari.version>
     <slf4j.version>2.0.17</slf4j.version>
     <logback.version>1.5.20</logback.version>
     <junit.version>6.1.2</junit.version>
-    <assertj.version>3.27.6</assertj.version>
+    <assertj.version>3.27.7</assertj.version>
     <!-- Testcontainers 2.x : les modules ont été renommés en `testcontainers-<module>`
          et les classes de conteneurs ont quitté le paquet org.testcontainers.containers.
          Les tutoriels antérieurs à 2.0 ne compileront pas tels quels. -->
